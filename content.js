@@ -240,7 +240,7 @@
     const amount = num * (sign.includes("-") ? -1 : 1);
 
     // Get exchange rate from CURRENCIES object
-    const curr = currencyCode ? currencyCode.toUpperCase() : 'USD';
+    const curr = typeof currencyCode === 'string' ? currencyCode.toUpperCase() : 'USD';
     let rate;
 
     // Map currency codes and Korean names to CURRENCIES keys
@@ -291,7 +291,7 @@
           const cleanMatch = match.replace(/\s*\(₩[^)]+\)/, '');
 
           // Use currencyStr if provided (for suffix patterns), otherwise use currencyCode
-          const currency = currencyStr || currencyCode;
+          const currency = typeof currencyStr === 'string' ? currencyStr : currencyCode;
 
           return convertToKRW(cleanMatch, sign, numStr, unit, currency);
         });
