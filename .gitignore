@@ -18,6 +18,7 @@ desktop.ini
 # Build artifacts (if any in future)
 dist/
 build/
+output/
 
 # Node modules (if added in future)
 node_modules/

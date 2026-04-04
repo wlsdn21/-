@@ -12,15 +12,21 @@
   <div class="container">
     <!-- Header -->
     <div class="header">
-      <h1>💱 원화표시기</h1>
+      <div class="header-left">
+        <div class="brand-mark">₩</div>
+        <div class="brand-copy">
+          <div class="brand-eyebrow">KRW Master Utility</div>
+          <h1>원화표시기</h1>
+        </div>
+      </div>
       <div class="header-right">
-        <a href="#" id="popOutBtn" class="discord-btn" title="새 창으로 띄우기" style="margin-right: 5px;">
-          <span style="font-size: 16px;">⇱</span>
+        <a href="#" id="popOutBtn" class="discord-btn utility-btn" title="새 창으로 띄우기">
+          <span class="utility-icon">⇱</span>
         </a>
         <a href="https://discord.gg/5msPwkj2J5" target="_blank" class="discord-btn" title="Discord 커뮤니티">
           <img src="images/icon_discord.png" alt="Discord">
         </a>
-        <div class="version">v1.3</div>
+        <div class="version">v1.3.6</div>
       </div>
     </div>
 
@@ -28,7 +34,6 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="tab-home">홈</button>
       <button class="tab-btn" data-tab="tab-sites">사이트</button>
-      <button class="tab-btn" data-tab="tab-indicators">지표</button>
       <button class="tab-btn" data-tab="tab-donate">후원</button>
     </div>
 
@@ -98,7 +103,10 @@
 
       <!-- Settings -->
       <div class="settings-section">
-        <h2>⚙️ 설정</h2>
+        <div class="section-heading">
+          <span class="section-kicker">Control</span>
+          <h2>설정</h2>
+        </div>
 
         <!-- Enable/Disable Toggle -->
         <div class="setting-item">
@@ -151,29 +159,13 @@
           </select>
         </div>
 
-        <!-- Notification Settings -->
-        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #4a5568;">
-          <h3 style="font-size: 14px; color: #e2e8f0; margin-bottom: 4px;">🔔 알림 설정</h3>
-
-          <div class="setting-item">
-            <div class="setting-label">
-              <span>주요 뉴스 알림</span>
-              <span class="setting-desc">High Impact 지표 발표 시 알림</span>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" id="newsNotifyToggle">
-              <span class="slider"></span>
-            </label>
-          </div>
-        </div>
       </div>
 
-      <div class="footer-link-area" style="text-align: center; margin-top: 15px; margin-bottom: 5px;">
-        <small style="color: #444; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
-          Developed by <span style="color: #667eea;">JIN</span>
+      <div class="footer-link-area">
+        <small class="developer-credit">
+          Developed by <span class="developer-name">JIN</span>
         </small>
-        <p class="disclaimer-text"
-          style="color: #666; font-size: 8px; margin-top: 8px; opacity: 0.6; line-height: 1.4; word-break: keep-all;">
+        <p class="disclaimer-text">
           본 프로그램에서 제공하는 정보는 참고용이며, 실제 시장 시세와 차이가 있을 수 있습니다.
           개발자는 본 프로그램의 이용으로 인해 발생한 어떠한 손해에 대해서도 법적 책임을 지지 않습니다.
         </p>
@@ -184,8 +176,11 @@
     <!-- TAB 2: SITES -->
     <div id="tab-sites" class="tab-content">
       <div class="settings-section">
-        <h2>🌐 활성화된 사이트</h2>
-        <p style="color: #a0aec0; font-size: 12px; margin-bottom: 15px;">
+        <div class="section-heading">
+          <span class="section-kicker">Coverage</span>
+          <h2>활성화된 사이트</h2>
+        </div>
+        <p class="section-note">
           원화 변환을 적용할 사이트를 관리하세요
         </p>
 
@@ -217,77 +212,14 @@
 
           <!-- Add Site -->
           <div class="add-site-container">
-            <input type="text" id="newSiteInput" placeholder="예: deribit.com"
-              style="flex: 1; padding: 8px; border: 1px solid #4a5568; background: #2d3748; color: #fff; border-radius: 5px;" />
-            <button id="addSiteBtn"
-              style="padding: 8px 15px; background: #667eea; color: #fff; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+            <input type="text" id="newSiteInput" class="site-input" placeholder="예: deribit.com" />
+            <button id="addSiteBtn" class="site-add-btn">
               추가
             </button>
           </div>
         </div> <!-- End sitesListContainer -->
       </div> <!-- End settings-section -->
     </div> <!-- End tab-sites -->
-
-    <!-- TAB 4: INDICATORS -->
-    <div id="tab-indicators" class="tab-content">
-      <div class="indicators-header">
-        <h2>📊 이번 주 주요 경제 지표</h2>
-        <div class="header-actions">
-          <span class="filter-toggle-btn" id="toggleFiltersBtn" title="필터 설정">⚡</span>
-          <span class="refresh-btn" id="refreshIndicatorsBtn" title="새로고침">↻</span>
-        </div>
-      </div>
-
-      <!-- Filters (Collapsible) -->
-      <div id="indicatorsFilterSection" class="indicators-filters collapsed">
-        <!-- Impact Filter -->
-        <div class="filter-row">
-          <div class="filter-label">중요도</div>
-          <div class="filter-options">
-            <label class="filter-chip impact-high">
-              <input type="checkbox" name="impact" value="High" checked>
-              <span>높음</span>
-            </label>
-            <label class="filter-chip impact-medium">
-              <input type="checkbox" name="impact" value="Medium" checked>
-              <span>중간</span>
-            </label>
-            <label class="filter-chip impact-low">
-              <input type="checkbox" name="impact" value="Low" checked>
-              <span>낮음</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Country Filter -->
-        <div class="filter-row">
-          <div class="filter-label">국가</div>
-          <div class="filter-options country-list">
-            <!-- Will be populated by JS -->
-            <label class="filter-chip country-chip active" data-country="ALL">
-              <span>전체</span>
-            </label>
-            <label class="filter-chip country-chip" data-country="USA"><span>미국</span></label>
-            <label class="filter-chip country-chip" data-country="KOR"><span>한국</span></label>
-            <label class="filter-chip country-chip" data-country="EUR"><span>유럽</span></label>
-            <label class="filter-chip country-chip" data-country="CHN"><span>중국</span></label>
-            <label class="filter-chip country-chip" data-country="JPN"><span>일본</span></label>
-            <label class="filter-chip country-chip" data-country="UK"><span>영국</span></label>
-          </div>
-        </div>
-      </div>
-
-      <div id="indicatorsList" class="indicators-list">
-        <!-- Will be populated by JS -->
-        <div class="loading-spinner">데이터 불러오는 중...</div>
-      </div>
-
-      <div class="indicators-legend">
-        <span class="legend-item"><span class="dot high"></span>높음</span>
-        <span class="legend-item"><span class="dot medium"></span>중간</span>
-        <span class="legend-item"><span class="dot low"></span>낮음</span>
-      </div>
-    </div>
 
     <!-- TAB 3: DONATE -->
     <div id="tab-donate" class="tab-content">
